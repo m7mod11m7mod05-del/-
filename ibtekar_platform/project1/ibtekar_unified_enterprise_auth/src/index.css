@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 9% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 9% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 9% 20%;
+    --primary: 217 89% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 20%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 9% 20%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 89% 40%;
+    --radius: 0.5rem;
+    --hero-gradient: linear-gradient(135deg, hsl(230, 85%, 45%) 0%, hsl(217, 89%, 55%) 50%, hsl(210, 85%, 60%) 100%);
+    --stat-blue: 217 89% 53%;
+    --stat-yellow: 35 92% 50%;
+    --stat-green: 142 71% 35%;
+    --stat-purple: 270 60% 50%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 20% 90%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 90%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 90%;
+    --primary: 217 89% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 30% 16%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 222 30% 16%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 222 30% 18%;
+    --accent-foreground: 210 20% 90%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 217 89% 55%;
+    --hero-gradient: linear-gradient(135deg, hsl(230, 70%, 25%) 0%, hsl(217, 75%, 35%) 50%, hsl(210, 70%, 40%) 100%);
+    --stat-blue: 217 89% 60%;
+    --stat-yellow: 35 92% 55%;
+    --stat-green: 142 71% 45%;
+    --stat-purple: 270 60% 60%;
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 217 89% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 30% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 217 89% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Tajawal', sans-serif;
+    direction: rtl;
+  }
+}
+
+@layer components {
+  .hero-section {
+    background: var(--hero-gradient);
+    color: white;
+  }
+
+  .stats-card {
+    @apply bg-card rounded-2xl border border-border shadow-sm p-8 text-center transition-transform hover:scale-105;
+  }
+
+  .economy-btn {
+    @apply px-6 py-3 m-1 rounded-lg font-medium transition-colors;
+  }
+
+  .economy-btn.active {
+    @apply text-white;
+    background-color: hsl(var(--primary));
+  }
+
+  .economy-btn:not(.active) {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  .economy-btn:not(.active):hover {
+    background-color: hsl(220, 14%, 90%);
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-white hover:bg-white/10 rounded transition-colors cursor-pointer;
+  }
+
+  .nav-link.active {
+    @apply bg-white/20 font-bold;
+  }
+
+  .form-group {
+    @apply mb-4;
+  }
+
+  .form-group label {
+    @apply block mb-2 font-medium text-foreground;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    @apply w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50;
+  }
+
+  .section-title {
+    color: hsl(217, 89%, 30%);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

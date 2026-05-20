@@ -1,0 +1,12 @@
+# Original upload archives (kept locally only)
+*.zip
+user_input_files/
+
+# Node
+node_modules/
+*.log
+/tmp/
+
+# OS
+.DS_Store
+Thumbs.db

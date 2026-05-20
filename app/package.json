@@ -1,0 +1,13 @@
+{
+  "name": "ibtekar-platform-static",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency static server for the prebuilt Ibtekar Platform UI",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
