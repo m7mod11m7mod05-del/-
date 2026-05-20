@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+  pull_request:
+    branches:
+      - main
+      - master
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Unit and route tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Migration readiness
+        run: npm run migrate:check
+
+      - name: Security smoke checks
+        run: npm run test:smoke
+
+      - name: Deployment readiness
+        run: npm run deploy:check
+
+      - name: Upload production build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibtekar-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
