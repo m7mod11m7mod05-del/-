@@ -1,0 +1,135 @@
+# Ibtekar Platform - robots.txt
+# Generated: 2026-05-20
+# Last Updated: 2026-05-20
+
+# ============================================
+# USER AGENTS
+# ============================================
+User-agent: *
+Allow: /
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+
+# ============================================
+# DIRECTORIES TO DISALLOW
+# ============================================
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /messages
+Disallow: /messages/*
+Disallow: /api/
+Disallow: /api/*
+
+# Disallow internal paths
+Disallow: /server/
+Disallow: /migrations/
+Disallow: /scripts/
+
+# Disallow testing and development paths
+Disallow: /*.test.*
+Disallow: /*.spec.*
+Disallow: /test/
+Disallow: /tests/
+
+# ============================================
+# ALLOW IMPORTANT PATHS
+# ============================================
+# SEO pages are important for discovery
+Allow: /seo/
+Allow: /seo-en/
+Allow: /seo-fr/
+
+# Allow blog and video content
+Allow: /blog
+Allow: /blog/
+Allow: /videos
+Allow: /videos/
+
+# ============================================
+# SITEMAP LOCATION
+# ============================================
+# Update this with your actual production domain
+Sitemap: https://ibtekar.com/sitemap.xml
+
+# ============================================
+# HOST
+# ============================================
+Host: https://ibtekar.com
+
+# ============================================
+# SPECIAL INSTRUCTIONS FOR MAJOR SEARCH ENGINES
+# ============================================
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Google Image Crawler
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+
+# Google Video Crawler
+User-agent: Googlebot-video
+Allow: /
+Disallow: /admin/
+
+# Google News (if applicable)
+User-agent: Googlebot-News
+Allow: /
+Disallow: /admin/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Yahoo
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+# Yandex (for Russian-speaking audiences)
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 1
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+# Baidu (for Chinese audiences)
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin/
+Crawl-delay: 2
+
+# ============================================
+# CLEAN PARAMETERS (Optional)
+# ============================================
+# If you have tracking parameters, consider cleaning them
+# Clean-Param: utm_source&utm_medium&utm_campaign
+
+# ============================================
+# LANGUAGE-SPECIFIC SETTINGS
+# ============================================
+# Arabic site
+User-agent: *
+Allow: /
+Allow: /ar/
+Allow: /seo/
+
+# English site
+User-agent: *
+Allow: /en/
+Allow: /seo-en/
+
+# French site
+User-agent: *
+Allow: /fr/
+Allow: /seo-fr/
