@@ -1,0 +1,77 @@
+name: Pre-release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pre-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-release-gate:
+    name: Pre-release verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Full project check
+        run: npm run check
+
+      - name: Production checks
+        run: npm run check:production
+
+      - name: Verify infrastructure files
+        run: |
+          test -f Dockerfile
+          test -f docker-compose.yml
+          test -f vercel.json
+          test -f netlify.toml
+          test -f nginx/default.conf
+          test -f monitoring/prometheus.yml
+
+      - name: Verify migration count
+        run: test "$(ls migrations/mysql/*.sql | wc -l)" -eq 12
+
+      - name: Package release artifact
+        run: |
+          mkdir -p release
+          tar -czf release/ibtekar-platform-${{ github.ref_name }}.tar.gz \
+            dist \
+            server \
+            migrations \
+            scripts \
+            nginx \
+            monitoring \
+            docs \
+            package.json \
+            package-lock.json \
+            Dockerfile \
+            docker-compose.yml \
+            README.md \
+            DEPLOY_GUIDE.md
+
+      - name: Upload pre-release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibtekar-pre-release-${{ github.ref_name }}
+          path: release/*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
