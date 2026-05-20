@@ -1,6 +1,41 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+    <script>
+(function () {
+  var BASE = '/-';
+  // 1) Make location.pathname appear without the BASE prefix to React Router.
+  try {
+    var desc = Object.getOwnPropertyDescriptor(Location.prototype, 'pathname');
+    if (desc && desc.configurable) {
+      var origGet = desc.get;
+      Object.defineProperty(Location.prototype, 'pathname', {
+        configurable: true,
+        enumerable: true,
+        get: function () {
+          var real = origGet.call(this);
+          if (real === BASE || real === BASE + '/') return '/';
+          if (real.indexOf(BASE + '/') === 0) return real.substring(BASE.length);
+          return real;
+        },
+        set: desc.set
+      });
+    }
+  } catch (e) { /* fall through */ }
+  // 2) Wrap history.pushState/replaceState so URLs the app pushes are kept under BASE,
+  //    making reloads / direct hits / share-links work via the gh-pages 404.html fallback.
+  ['pushState', 'replaceState'].forEach(function (name) {
+    var orig = history[name];
+    history[name] = function (state, title, url) {
+      if (typeof url === 'string' && url.charAt(0) === '/' &&
+          url !== BASE && url.indexOf(BASE + '/') !== 0) {
+        url = BASE + url;
+      }
+      return orig.call(history, state, title, url);
+    };
+  });
+})();
+</script>
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
